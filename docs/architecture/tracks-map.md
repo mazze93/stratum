@@ -5,7 +5,7 @@ tags: [architecture, cathedral, egregore, stratum, tracks-map, map-of-content]
 status: draft
 created: 2026-11-15
 checked_against: "GitHub main of each named repo, read 2026-11-15"
-updated: "2026-11-18: R2 live (Stratum #120), Stele PR 119 merged"
+updated: "2026-11-29: apex navigation plan added (E29); 2026-11-18: R2 live (Stratum #120), Stele PR 119 merged"
 ---
 
 # Tracks map — the wider architecture
@@ -213,6 +213,7 @@ flowchart LR
 #### Blog and the Tessera pages
 - **Purpose:** the public voice; hosts the ct-reshape spec and the Tessera pages.
 - **State: shipped.** Merge deploys the site.
+- **Apex navigation (proposed, not started):** a plan to make the apex the junction for the whole estate (`mazze-leczzare-blog:docs/journal/2026-11-14-apex-navigation/PLAN.md`, revision 2, on branch `journal/apex-navigation-plan`, no PR). It adds a project registry so every project becomes a constellation node, generates the nav from data, and adds return paths to the apex from 8 subdomain repos; Checkmate is excluded by Mazze's decision. Bursts 0–9 and Track S (Studio) are unstarted, waiting on Mazze's go-ahead. Its finding matters to this map too: `/signal/bearing-table/` is served by a separate Worker route, so it appears in no repo build, and any coverage claim made from build output alone is false.
 
 ### Seeds and names without repos
 
@@ -252,6 +253,7 @@ flowchart LR
 | E26 | Aletheia → Blog | class-closure Tessera page | D | built | `mazze-leczzare-blog:src/content/tesserae/class-closure.mdx` |
 | E27 | Context Synapse → Stratum | local-first Stratum as reopen condition | D | target | ADR-006 reopen condition 1 |
 | E28 | Stele → Temenos | **not** a runtime dependency | D | ruled out | `temenos:docs/architecture/AUTHORITY.md` §Runtime authority |
+| E29 | Blog ↔ every track with a site | project registry (each project a node) and a return path from each subdomain to the apex; Checkmate excluded | D | proposed | `mazze-leczzare-blog:docs/journal/2026-11-14-apex-navigation/PLAN.md` bursts 2 and 8 (branch `journal/apex-navigation-plan`); one-to-many, so not drawn |
 
 Absent edges worth knowing: Apatea, claude-stamp and mindful-dev have no Stratum reference; ID Lab and Palimpsest defer or exclude Stratum integration; no repo but Stratum itself uses `stratum emit` yet.
 
