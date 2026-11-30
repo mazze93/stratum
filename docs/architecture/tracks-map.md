@@ -5,6 +5,7 @@ tags: [architecture, cathedral, egregore, stratum, tracks-map, map-of-content]
 status: draft
 created: 2026-11-15
 checked_against: "GitHub main of each named repo, read 2026-11-15"
+updated: "2026-11-29: apex navigation plan added (E29); 2026-11-18: R2 live (Stratum #120), Stele PR 119 merged"
 ---
 
 # Tracks map — the wider architecture
@@ -77,7 +78,7 @@ flowchart LR
   STE -->|"E04 decisions in stele-trace"| ST
   TEM -->|"E05 POST decision events"| ST
   CM -->|"E06 reads checkmate log"| ST
-  ST -.->|"E07 anchor head · R2 PR 108"| CM
+  ST -->|"E07 anchor head · R2 live"| CM
   CSTAMP -->|"E08 anchor"| CM
   ALE -->|"E09 seeds"| APA
   APA -->|"E10 adapter"| ALE
@@ -106,11 +107,11 @@ flowchart LR
 
 #### Stratum — the nexus
 - **Purpose:** an epistemic decision ledger. Status is a fold over append-only events; evidence and claim never merge (`stratum:docs/SPEC.md`).
-- **State: shipped.** v0.5.0 GitHub bundle released 2026-11-13; npm publishing failed and Homebrew is not a verified install path. Worker plus Durable Object single writer; Python oracle and TypeScript core byte-identical on the golden set; CLI `@stratum-ledger/cli`. Trust primitives (`stratum:docs/ADR-003-trust-primitives.md`, `docs/journal/2026-10-06-trust-primitives/CHECKPOINT.md`): R1 and R3 done, R2 in progress, R4 authority registry, R5 first external writer and R6 memory model open.
+- **State: shipped.** v0.5.0 GitHub bundle released 2026-11-13; npm publishing failed and Homebrew is not a verified install path. Worker plus Durable Object single writer; Python oracle and TypeScript core byte-identical on the golden set; CLI `@stratum-ledger/cli`. Trust primitives (`stratum:docs/ADR-003-trust-primitives.md`, `docs/journal/2026-10-06-trust-primitives/CHECKPOINT.md`): R1, R2 and R3 done, R4 authority registry, R5 first external writer and R6 memory model open.
 - **Produces:** decision, evidence and foreclosure events; derived status; `DECISIONS.md`; a verification re-checker.
 - **Consumes:** events over `/api/logs/{log}/events`, `stratum emit` (ingress, `cli/lib/ingress.mjs`), repo traces in `data/*-trace.jsonl`.
 - **Cathedral target:** the white paper's macOS workbench with twelve roles and six memory tiers (`stratum:docs/stratum-reshape-analysis-v0.4.0.md.md`: "Stratum v0.4.0 is the first brick. The cathedral is still the cognitive workbench").
-- **R2 operation:** PR 108 is merged, including full-truncation detection. Provisioning and a real Checkmate anchored tick remain unverified. PR 109 and blog PR 225 are merged.
+- **R2 operation:** live. PR 108 merged the anchor cron and full-truncation detection; the first production tick, 2026-11-15 21:00Z, anchored `stratum:demo` to the Checkmate hub, and sampled ticks since log `extends / unchanged` (`stratum:docs/ADR-004-off-system-anchor.md`, Accepted in #120; trust-primitives CHECKPOINT R2). R2b, Rekor over the hub head, is not started. PR 109 and blog PR 225 are merged.
 
 ### Integrity plane
 
@@ -137,7 +138,8 @@ flowchart LR
 - **State: shipped.** v1.2.0, live page. ADR-0005 places Stele in the ecosystem as "direction, not a build order".
 - **Produces:** an offline bundle, compiled instructions, an audit chain, recorded demos.
 - **Consumes:** pasted config, model responses, the project registry.
-- **Waits on Mazze:** draft PR 119 (approved objective for the gate–runner pairing; needs his SSH-signed tag). The landing-page deploy waits on two repo secrets he adds.
+- **Gate–runner pairing:** PR 119 (approved objective for the pairing) merged 2026-11-17.
+- **Waits on Mazze:** the landing-page deploy waits on two repo secrets they add (not rechecked 2026-11-18).
 
 #### Checkmate — the claim hub (private repo)
 - **Purpose:** a security-claim control plane: an append-only ledger written by the human and by agents.
@@ -171,7 +173,7 @@ flowchart LR
 - **State: shipped, research-grade.** v0.3.0 tagged, v0.4 partly shipped; instrument collection paused for attribution and sampling validity (`docs/INSTRUMENT.md`).
 - **Produces:** assembled prompts, Beta priors, decay and rot weights, a local observation ledger, referee interventions.
 - **Consumes:** queries, feedback, app, focus and time triggers, hashed commit events.
-- **Boundary it already states:** "Operational context inference is permanently out of scope… an ethical and privacy boundary, not a technical one" (`context-synapse:CLAUDE.md` Scope Constraint). The referee "models distraction, not cognitive collapse" (README, Design invariants, citing ethics ADR-002, which is recorded inline and has no file).
+- **Boundary it already states:** "Operational context inference is permanently out of scope… an ethical and privacy boundary, not a technical one" (`context-synapse:CLAUDE.md` Scope Constraint). The referee "models distraction, not cognitive collapse" (README, Design invariants, citing ethics ADR-002, which is recorded inline and has no file). Referee hiding is visible only, by Mazze's decision of 2026-11-15 (wt-025); see tension 1.
 
 #### Meridian
 - **Purpose:** a privacy-first, local-first calendar that treats the schedule as something you experience, "without ever naming, scoring, or judging an emotion" (`meridian:README.md`).
@@ -211,6 +213,7 @@ flowchart LR
 #### Blog and the Tessera pages
 - **Purpose:** the public voice; hosts the ct-reshape spec and the Tessera pages.
 - **State: shipped.** Merge deploys the site.
+- **Apex navigation (proposed, not started):** a plan to make the apex the junction for the whole estate (`mazze-leczzare-blog:docs/journal/2026-11-14-apex-navigation/PLAN.md`, revision 2, on branch `journal/apex-navigation-plan`, no PR). It adds a project registry so every project becomes a constellation node, generates the nav from data, and adds return paths to the apex from 8 subdomain repos; Checkmate is excluded by Mazze's decision. Bursts 0–9 and Track S (Studio) are unstarted, waiting on Mazze's go-ahead. Its finding matters to this map too: `/signal/bearing-table/` is served by a separate Worker route, so it appears in no repo build, and any coverage claim made from build output alone is false.
 
 ### Seeds and names without repos
 
@@ -223,16 +226,16 @@ flowchart LR
 | ID | From → To | What flows | Mark | Built? | Source |
 |---|---|---|---|---|---|
 | E01 | White paper → Stratum | design basis | D | target | paper PDF, Appendix; `stratum:docs/stratum-reshape-analysis-v0.4.0.md.md` |
-| E02 | ct plugin → Stratum | events via `stratum emit` | D | T1 built | `stratum:docs/DECISIONS.md` ig-000–ig-005; PR 109 adds ig-006/007 (waits on Mazze) |
-| E03 | Blog → ct-reshape | hosts spec, changelog, trace | D | built | `mazze-leczzare-blog:public/cognitive-topology/reshape/`; PR 225 (waits on Mazze) |
+| E02 | ct plugin → Stratum | events via `stratum emit` | D | T1 built | `stratum:docs/DECISIONS.md` ig-000–ig-005; ig-006/007 via PR 109 (merged) |
+| E03 | Blog → ct-reshape | hosts spec, changelog, trace | D | built | `mazze-leczzare-blog:public/cognitive-topology/reshape/`; PR 225 (merged) |
 | E04 | Stele → Stratum | Stele decisions recorded in Stratum | D | built | `stratum:data/stele-trace.jsonl` st-000 |
 | E05 | Temenos → Stratum | `decision` events, asserted, with evidence | D | built | `temenos:temenos/ledger.py` |
 | E06 | Checkmate → Stratum | reads Checkmate's Stratum log; status stays Stratum's | D | built | joint spec v1 (private); `stratum:docs/ADR-003-trust-primitives.md` |
-| E07 | Stratum → Checkmate | head anchored off-system (R2) | D | in PR | Stratum PR 108 (waits on Mazze) |
+| E07 | Stratum → Checkmate | head anchored off-system (R2) | D | built | Stratum PR 108; live per #120, `stratum:docs/ADR-004-off-system-anchor.md` |
 | E08 | claude-stamp → Checkmate | ledger anchors | D | partly | claude-stamp README (private) |
 | E09 | Aletheia → Apatea | malicious corpus as seeds | D | built | `apatea:README.md` Seed fodder |
 | E10 | Apatea → Aletheia | target adapter | D | built | `apatea:targets/aletheia_adapter.py` |
-| E11 | Stele → Aletheia, Apatea | pinned pairing, CI eval | D | built | `stele:evals/pairing-lock.json`; PR 119 (waits on Mazze) |
+| E11 | Stele → Aletheia, Apatea | pinned pairing, CI eval | D | built | `stele:evals/pairing-lock.json`; Stele PR 119 (merged) |
 | E12 | Temenos → Aletheia | gate (vendored) | D | built | `temenos:temenos/gate.py` |
 | E13 | Temenos → Apatea | adversary pass | D | built | `temenos:temenos/adversary.py` |
 | E14 | Context Synapse → Stratum | decisions only (sb-020–sb-024); telemetry never | D | proposed | `context-synapse:docs/adr/ADR-006-ledger-separation.md` (PROPOSED) |
@@ -250,6 +253,7 @@ flowchart LR
 | E26 | Aletheia → Blog | class-closure Tessera page | D | built | `mazze-leczzare-blog:src/content/tesserae/class-closure.mdx` |
 | E27 | Context Synapse → Stratum | local-first Stratum as reopen condition | D | target | ADR-006 reopen condition 1 |
 | E28 | Stele → Temenos | **not** a runtime dependency | D | ruled out | `temenos:docs/architecture/AUTHORITY.md` §Runtime authority |
+| E29 | Blog ↔ every track with a site | project registry (each project a node) and a return path from each subdomain to the apex; Checkmate excluded | D | proposed | `mazze-leczzare-blog:docs/journal/2026-11-14-apex-navigation/PLAN.md` bursts 2 and 8 (branch `journal/apex-navigation-plan`); one-to-many, so not drawn |
 
 Absent edges worth knowing: Apatea, claude-stamp and mindful-dev have no Stratum reference; ID Lab and Palimpsest defer or exclude Stratum integration; no repo but Stratum itself uses `stratum emit` yet.
 
@@ -257,7 +261,7 @@ Absent edges worth knowing: Apatea, claude-stamp and mindful-dev have no Stratum
 
 Plainly stated. Each is a decision for Mazze, not a defect to patch.
 
-1. **The referee vs the appellate human.** Context Synapse ships an opt-in `AbrasiveReferee` that "drops saliency to 0.1 when `rotScore >= 0.3` AND `timeSinceLighthouse >= 15min`" (`context-synapse:CLAUDE.md` Layer 4). Later design notes go further: a referee that overrides the user's stated focus and hides context until the user acknowledges it. That runs against §3.8 (humans are the appellate layer), §5.6 (arbitration needs the human), Stratum's human-gesture ratification, and Meridian's rule against prescribing. Opt-in plus visible plus one-gesture reversible keeps it inside §3.8. Silent suppression does not. *Decide:* may a referee ever suppress context without showing that it did, and is opt-in per session or standing?
+1. **The referee vs the appellate human. Decided 2026-11-15: visible only.** Context Synapse ships an opt-in `AbrasiveReferee` that "drops saliency to 0.1 when `rotScore >= 0.3` AND `timeSinceLighthouse >= 15min`" (`context-synapse:CLAUDE.md` Layer 4). Later design notes went further: a referee that overrides the user's stated focus and hides context until the user acknowledges it. Asked whether a referee may ever hide context without showing that it did, Mazze answered "Visible only" (`stratum:data/workspace-trace.jsonl` wt-025, ratified by wt-026). The rule: a referee never hides context silently. Hiding is opt-in, always shown as hidden, and undone in one gesture. That keeps it inside §3.8 (humans are the appellate layer) and §5.6, and inside Meridian's rule against prescribing. *Still open:* whether opt-in holds per session or standing, and who may pin the Lighthouse (tension 3).
 2. **Sensing vs the operational-context boundary.** The referee's inputs (focus and app switches, typing velocity in the design notes) sit close to what the paper's appendix forbids: "Stratum infers nothing about the user's broader state… never what was guessed." Context Synapse draws the line at "distraction, not cognitive collapse", but that line lives in an ADR with no file. *Decide:* write the boundary down as a file both Context Synapse and Stratum cite.
 3. **Who pins the Lighthouse.** §6.9 says the user pins by explicit gesture and agents may only request. The design notes let the referee force the Lighthouse to full weight. *Decide:* keep §6.9 or amend it on purpose.
 4. **Local-first sovereignty vs a hosted ledger.** The vision and Praxis say identity, memory and trust are owned locally; the paper's appendix promises local-first offline operation. Shipped Stratum is a Cloudflare Worker, and Context Synapse refuses to send telemetry to it until "Stratum ships a local-only mode" (ADR-006). *Decide:* whether local-only Stratum is a cathedral target with a name, so the reopen condition has something to point at.
@@ -269,7 +273,7 @@ Plainly stated. Each is a decision for Mazze, not a defect to patch.
 ## Bricks that unlock the most
 
 1. **R4, the authority registry in Stratum** (`ADR-003` §4). It turns writes from "holds the token" into "holds the authority", which Temenos (R5), the plugin's v2 ratification, the Checkmate receipts, ig-004 and Context Synapse's sb-020–sb-024 all wait on. Tensions 6 and 7 close with it.
-2. **Write the operational-context boundary as a shared ADR**, with referee consent rules (opt-in, visible, one-gesture reversible, user-only pinning). It is a document, not code, it settles tensions 1–3, and it lets ct-reshape's T3 move to Context Synapse with a rule to build against.
+2. **Write the operational-context boundary as a shared ADR**, carrying the visible-only referee rule Mazze set on 2026-11-15 (wt-025) and settling the two questions it left: per-session or standing opt-in, and user-only pinning. It is a document, not code, it closes tensions 2 and 3, and it lets ct-reshape's T3 move to Context Synapse with a rule to build against.
 3. **Give the cognitive-topology plugin a repo home and fix one Tessera schema.** That unblocks T2 and T4 (spec 0.7.0 §13), Stele's envelope edge (E15), and settles tension 5.
 
 ## What was checked, and what was not
