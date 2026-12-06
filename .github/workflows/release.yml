@@ -71,7 +71,7 @@ jobs:
       # Same pin as `attest`, so a broken installer shows up here, not on the
       # tag. Installs only: nothing is signed and nothing reaches Rekor.
       - name: Install cosign (same pin as attest)
-        uses: sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532 # v4.1.3
+        uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
       - run: cosign version
       - name: Bundle exactly as a release would, then run the CLI from inside it
         run: |
@@ -99,7 +99,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Install cosign
-        uses: sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532 # v4.1.3
+        uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
 
       # The canonical record this project exists to make verifiable. cli/lib is
       # included because the CLI imports ../lib/ingress.mjs, and cli/package.json
