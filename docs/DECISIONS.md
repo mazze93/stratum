@@ -217,7 +217,7 @@ Implement Stele project refresh through the existing philosopher-scribe and osmo
 
 *The public landing surface — this session's own decisions, recorded live.*
 
-> `data/atrium-trace.jsonl` · epoch 45 · 46 events · 24 decisions · 2 foreclosures
+> `data/atrium-trace.jsonl` · epoch 47 · 48 events · 24 decisions · 2 foreclosures
 
 ## Decisions
 
@@ -375,7 +375,7 @@ Promote CodeQL to a required status check on main. The three matrix analyses - A
 
 > **Shadow [TRACE · certainty 0.9]** — at-033 staged this deliberately: CodeQL becomes a required check only AFTER its first green run on main, because a required code-scanning check with no passing scanner blocks every merge (the stele st-001 trap). That precondition was unmet for the entire life of at-033 - CodeQL had never been green on main - and at-034/at-035 have now satisfied it (run 30191349561 @ 804a095). Chose the three matrix job contexts rather than the aggregate CodeQL check run: the matrix jobs are the analyses that actually gate, and the aggregate reports in 2-3s as a code-scanning rollup. The tradeoff is that changing the language matrix now requires updating branch protection in the same change, which is the intended coupling.
 
-### at-038 — ◐ PROVISIONAL · pending_evidence
+### at-038 — ● VERIFIED · validated
 
 **claude-opus-5** · 2026-07-26T03:05:00-04:00
 
@@ -383,7 +383,7 @@ Restrict the Dependabot dev-dependencies group to minor and patch updates. Major
 
 > **Shadow [TRACE · certainty 0.9]** — Group PR #12 (deps-dev, 5 updates) failed 'Typecheck, tests, cross-validation' at 'npm run check' with TS2591 Cannot find name 'node:fs', TS2304 Cannot find name 'URL', TS2339 Property 'url' does not exist on type 'ImportMeta' in core/test/cross-validation.test.ts. Cause was not @types/node (24->26) but typescript 5.9.3 -> 7.0.2 bundled in the same PR - the native TypeScript port, which ships platform-specific binaries (@typescript/typescript-darwin-arm64 et al) and resolves lib/types differently. vitest 3 -> 4 rode along too. Two real migrations were hidden inside a bump labelled routine dev-tooling. The grouping was the defect, not the packages: a group that admits majors converts 'review a version bump' into 'review a toolchain migration' without saying so. Chose update-types minor+patch over an ignore rule for typescript/vitest, because ignoring would silently stop the migrations from ever surfacing; this keeps them visible and reviewable on their own. #12 is closed rather than merged; Dependabot will reopen a conforming group.
 
-### at-039 — ◐ PROVISIONAL · pending_evidence
+### at-039 — ● VERIFIED · validated
 
 **claude-sonnet-5** · 2026-08-06T06:46:00-04:00
 
@@ -472,6 +472,8 @@ docs/TRUST.md ships as a skeleton that RESOLVES the two decidable questions (den
 | `at-045` | `at-044` | https://github.com/mazze93/stratum/security/code-scanning/6 — state: dismissed, reason: false positive | 2026-08-24T17:36:31-04:00 |
 | `at-045` | `at-044` | https://github.com/mazze93/stratum/security/code-scanning/7 — state: dismissed, reason: false positive | 2026-08-24T17:36:32-04:00 |
 | `at-045` | `at-044` | https://github.com/mazze93/stratum/pull/47 — merged, mergedAt 2026-08-24T21:37:12Z | 2026-08-24T17:37:12-04:00 |
+| `at-046` | `at-038` | awk '/^      dev-dependencies:/{f=1;next} f&&match($0,/[^ ]/)&&RSTART<=7{f=0} f' .github/dependabot.yml &#124; tr -d " " &#124; tr "\n" " " &#124; grep -qx "dependency-type:development update-types: -minor -patch " @ 0afb9a56ee0976c9ad31e1d583d43a36461a2b88 (expect exit 0) | not recorded (binding is authoritative) |
+| `at-047` | `at-039` | npm ci --no-audit --no-fund && grep -qF '"types": ["node"]' core/tsconfig.json && node -e 'const m=n=>require(n+"/package.json").version.split(".")[0];console.log("typescript",m("typescript"),"vitest",m("vitest"));process.exit(m("typescript")==="7"&&m("vitest")==="5"?0:1)' && npm run check @ 0afb9a56ee0976c9ad31e1d583d43a36461a2b88 (expect exit 0) | not recorded (binding is authoritative) |
 
 ---
 
@@ -665,7 +667,7 @@ The tracks map is not homed in the blog repo or published as a site page in this
 
 *ADR-003: bound evidence, an authority registry, atomic persistence.*
 
-> `data/trust-trace.jsonl` · epoch 41 · 42 events · 22 decisions · 7 foreclosures
+> `data/trust-trace.jsonl` · epoch 42 · 43 events · 22 decisions · 7 foreclosures
 
 ## Decisions
 
@@ -795,7 +797,7 @@ Loop reordered, approved by mazze: (1) land the PR stack on main with CI green; 
 
 > **Shadow [TRACE · certainty 0.8]** — From the project assessment. Binding makes evidence re-checkable but nothing re-checks it yet, so the re-checker turns the promise into a practice. Without an anchor the chain is only tamper-evident, and a dropped tail is invisible. A QUORUM=2 registry with one human is theater (two keys, one person) or agents holding authority keys (generation becoming authority), so the honest version is fixed per log at genesis. A ledger read only by its author is a journal, which makes Temenos the external test.
 
-### tp-023 — ◐ PROVISIONAL · pending_evidence
+### tp-023 — ● VERIFIED · validated
 
 **claude** · 2026-10-06T21:14:00-04:00
 
@@ -928,6 +930,7 @@ Reaching checkmate through a service binding with its break-glass bearer is fore
 | `tp-034` | `tp-032` | grep -qF "is a production deploy" CLAUDE.md && grep -qF "mirror (tp-032)" CLAUDE.md @ 50333bfcb9c6d06d83fdb3e849cd36a1874fffe1 (expect exit 0) | not recorded (binding is authoritative) |
 | `tp-040` | `tp-039` | npm ci --no-audit --no-fund && npm run check && npm test && python3 scripts/test_render_decisions.py && node scripts/check-package.mjs @ 78554798498cb37f0b896967b6c22e22f0cac4fa (expect exit 0) | not recorded (binding is authoritative) |
 | `tp-041` | `tp-035` | npm ci --no-audit --no-fund && npx vitest run worker/test/anchor.test.ts @ 78554798498cb37f0b896967b6c22e22f0cac4fa (expect exit 0) | not recorded (binding is authoritative) |
+| `tp-042` | `tp-023` | python3 scripts/test_recheck_bindings.py && python3 scripts/recheck-bindings.py --list @ 0afb9a56ee0976c9ad31e1d583d43a36461a2b88 (expect exit 0) | not recorded (binding is authoritative) |
 
 ---
 
