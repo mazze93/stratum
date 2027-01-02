@@ -112,10 +112,9 @@ for how to verify each layer.
 
 ```sh
 curl -fLO https://github.com/mazze93/stratum/releases/download/v0.5.0/stratum-v0.5.0.tar.gz
-# Verify the bundle using SECURITY.md before extracting and running it.
-tar -xzf stratum-v0.5.0.tar.gz
-node cli/bin/stratum.mjs --version
-npm link ./cli # expose the command from this bundle
+# Verify the bundle using SECURITY.md before installing it.
+npm i -g ./stratum-v0.5.0.tar.gz
+stratum --version
 stratum init --endpoint https://your-instance --token <token> --log workspace --agent mazze
 stratum decide "Ship the thing" --pending
 stratum verify dec-xxxx --run "npm test"   # runs the check, binds it to the commit

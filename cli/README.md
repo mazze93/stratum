@@ -10,8 +10,16 @@ Zero dependencies. Node 20+.
 ## Install
 
 The v0.5.0 npm publish failed. Use the signed
-[GitHub release bundle](https://github.com/mazze93/stratum/releases/tag/v0.5.0)
-or link a source checkout:
+[GitHub release bundle](https://github.com/mazze93/stratum/releases/tag/v0.5.0):
+
+```sh
+curl -fLO https://github.com/mazze93/stratum/releases/download/v0.5.0/stratum-v0.5.0.tar.gz
+npm i -g ./stratum-v0.5.0.tar.gz
+stratum --version
+```
+
+Download first, then install the file: npm 12 refuses to install from a URL by
+default. Or link a source checkout:
 
 ```sh
 cd cli && npm link

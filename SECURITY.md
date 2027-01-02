@@ -68,11 +68,14 @@ what is true today and how to check it yourself.
    gh attestation verify stratum-<tag>.tar.gz --repo mazze93/stratum
    ```
 
-4. **The npm package carries provenance.** `@stratum-ledger/cli` is published
-   only from the release workflow, inside a GitHub environment that needs the
-   maintainer's approval and accepts only `v*` tags. It is published with npm
+4. **npm provenance is set up, but nothing is on npm yet.** The v0.5.0 publish
+   failed, so install from the signed release bundle above. When
+   `@stratum-ledger/cli` is published, it will come only from the release
+   workflow, inside a GitHub environment that needs the
+   maintainer's approval and accepts only `v*` tags. It will carry npm
    provenance, a Sigstore-signed statement that links the package to this
-   repository, the exact commit, and the workflow run. Check it after installing:
+   repository, the exact commit, and the workflow run. Once it
+   is published, check it after installing:
 
    ```sh
    npm audit signatures

@@ -11,6 +11,14 @@ projected to [docs/DECISIONS.md](docs/DECISIONS.md). Ids in brackets point there
 
 ## [Unreleased]
 
+### Fixed
+
+- The landing page advertised npm and Homebrew installs that never existed. It
+  now gives the signed release bundle, which installs on npm 10, 11 and 12.
+- `SECURITY.md` no longer describes an npm package as published.
+- CI runs the landing page's CLI install command and fails if it doesn't yield a
+  working `stratum` (`scripts/check-install.mjs`).
+
 ### Added
 
 - Off-system anchor of each log's head (ADR-004, trust-primitives R2): a

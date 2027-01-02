@@ -28,6 +28,8 @@ jobs:
         run: python3 scripts/test_render_decisions.py
       - name: Package publish manifest
         run: node scripts/check-package.mjs
+      - name: The advertised install command works
+        run: node scripts/check-install.mjs
       - name: Python reference cross-validation
         run: npm run test:reference
       - name: Golden-trace validation
