@@ -6,11 +6,11 @@
  * go wrong, so each refusal is shown to fire.
  */
 import { spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { expect, test } from "vitest";
+import { afterAll, expect, test } from "vitest";
 
 const script = fileURLToPath(new URL("../../scripts/api-citations.mjs", import.meta.url));
 
@@ -21,9 +21,15 @@ function run(args: string[]) {
   return { code: r.status, out: (r.stdout || "") + (r.stderr || "") };
 }
 
-/** A scratch repo with one source file and a doc; returns its root. */
+const scratchRoots: string[] = [];
+afterAll(() => {
+  for (const root of scratchRoots) rmSync(root, { recursive: true, force: true });
+});
+
+/** A scratch repo with one source file and a doc; returns its root. Removed after the suite. */
 function scratch(source: string, doc: string): string {
   const root = mkdtempSync(join(tmpdir(), "api-cites-"));
+  scratchRoots.push(root);
   mkdirSync(join(root, "src"), { recursive: true });
   mkdirSync(join(root, "docs"), { recursive: true });
   writeFileSync(join(root, "src/app.ts"), source);
@@ -77,4 +83,12 @@ test("a bare file name, a missing file and a range past the end are refused", ()
   expect(r.out).toMatch(/src\/gone\.ts does not exist/);
   expect(r.out).toMatch(/runs past the end/);
   expect(run(["--root", root, "--write"]).code).not.toBe(0);
+});
+
+test("the empty string after a file's final newline is not a citable line", () => {
+  const root = scratch(SOURCE, "(`src/app.ts:4`)\n");
+  expect(run(["--root", root, "--write"]).code).not.toBe(0);
+  const r = run(["--root", root]);
+  expect(r.code).toBe(1);
+  expect(r.out).toMatch(/runs past the end \(3 lines\)/);
 });

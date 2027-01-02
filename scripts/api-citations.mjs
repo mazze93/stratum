@@ -67,6 +67,8 @@ export function parseCitations(doc) {
  */
 export function digestRanges(source, ranges) {
   const lines = source.split("\n");
+  // A trailing newline ends the last line; it does not start another one.
+  if (lines.length > 1 && lines[lines.length - 1] === "") lines.pop();
   const parts = [];
   for (const [a, b] of ranges) {
     if (a < 1 || b < a) return { error: `range ${a}-${b} is empty or backwards` };
