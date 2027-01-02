@@ -12,7 +12,7 @@
  * Exit: 0 works · 1 missing, unsupported, or broken
  */
 import { execFileSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -30,12 +30,11 @@ export function parseInstall(html) {
   return { url: match[1], version: match[2], file: match[3] };
 }
 
-async function install({ url, version, file }) {
+function install({ url, version, file }) {
   const dir = mkdtempSync(join(tmpdir(), "stratum-install-"));
   try {
-    const response = await fetch(url, { signal: AbortSignal.timeout(60_000) });
-    if (!response.ok) throw new Error(`${url} returned HTTP ${response.status}`);
-    writeFileSync(join(dir, file), Buffer.from(await response.arrayBuffer()));
+    // The advertised curl, not a stand-in, so its flags are tested too.
+    execFileSync("curl", ["-fLO", "--max-time", "60", url], { cwd: dir, stdio: "inherit" });
     const prefix = join(dir, "prefix");
     mkdirSync(prefix);
     execFileSync("npm", ["i", "-g", "--prefix", prefix, `./${file}`], { cwd: dir, stdio: "inherit" });
@@ -49,7 +48,7 @@ async function install({ url, version, file }) {
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try {
     const target = parseInstall(readFileSync(new URL("../atrium/public/index.html", import.meta.url), "utf8"));
-    await install(target);
+    install(target);
     console.log(`✓ the advertised install yields stratum ${target.version}`);
   } catch (error) {
     console.error(`✗ ${error.message}`);
