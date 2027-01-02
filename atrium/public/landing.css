@@ -168,6 +168,8 @@ body.plate::after {
 .copy:hover, .copy:focus-visible { background: #161a1d; color: var(--seam); }
 .copy:focus-visible { outline: 2px solid var(--seam); outline-offset: -2px; }
 .install-alt { margin: 0; }
+/* Commands and URL paths are case-sensitive: never inherit .micro's uppercase. */
+.install-alt code { color: var(--ink-muted); text-transform: none; letter-spacing: 0; overflow-wrap: anywhere; }
 .install-alt a { color: var(--ink-muted); }
 .install-alt a:hover { color: var(--seam); }
 
