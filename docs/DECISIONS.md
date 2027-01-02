@@ -938,7 +938,7 @@ Reaching checkmate through a service binding with its break-glass bearer is fore
 
 *How automated clients write into Stratum (cognitive-topology T1).*
 
-> `data/ingress-trace.jsonl` · epoch 7 · 8 events · 4 decisions · 2 foreclosures
+> `data/ingress-trace.jsonl` · epoch 8 · 9 events · 5 decisions · 2 foreclosures
 
 ## Decisions
 
@@ -973,6 +973,14 @@ Proposed, awaiting mazze: a narrower token for automated writers, write-only and
 ct-reshape spec 0.7.0 governs how cognitive-topology writes into Stratum. It re-baselines 0.6.0 against Stratum source and the T1 build: §5 corrected in four places, real paths, T1 delivered upstream, T3 split out as ContextSynapse work, roles, memory tiers and the workbench kept as cathedral target. Two questions stay open in its §13: where the plugin source lives, and the narrower token (ig-004). The document is github.com/mazze93/mazze-leczzare-blog public/cognitive-topology/reshape/cognitive-topology-reshape.spec.md, sha256 48a96097f30a856e055341dbd4e6d387e62f72d0c62f275e7582c6d766865187.
 
 > **Shadow [TRACE · certainty 0.9]** — 0.6.0's header said Draft while the blog changelog said ratified 2026-09-06; ct-001 on that date ratified the reshape decision ct-000, not the document's content. The 2026-10-21 decision council asked for a re-baseline before ratification. Born asserted because adopting a governing spec is an act of authority, folded by ig-007.
+
+### ig-008 — ◐ PROVISIONAL · pending_evidence
+
+**claude-opus-5.5** · 2027-01-02T11:30:00-05:00
+
+docs/API.md's path:line citations are pinned: scripts/api-citations.mjs stores a sha256 of the exact lines each citation names in docs/API.citations.json, and cli/test/api-citations.test.ts fails npm test when those lines change, when a citation has no pin or a pin no citation, when a range runs past its file, or when a citation is a bare file name. Every citation now names a full repo path. This makes ig-001's rule (the source wins; the page is the bug) enforceable rather than aspirational.
+
+> **Shadow [TRACE · certainty 0.85]** — ig-001 was held back in PR #136 because API.md's citations had drifted since they were read at fe353a6: of 69, 20 named the wrong lines (code inserted above them shifted them, e.g. /api/health cited at index.ts:26-28, now 28-30; the verify citation pointed at logic that had moved to cli/lib/ingress.mjs), and 55 used a bare file name, which is ambiguous for index.ts (core/src and worker/src both have one). Re-mapping each citation by exact content against fe353a6 resolved 65; 4 were read by hand (two correct but ambiguous, two whose content had changed). A line-by-line re-read then found two wrong from the start that no content match could see: env.ts:7-8 named ASSETS, not STRATUM_TOKEN at :9, and errors.ts:13-23 began on a blank line and left out LOAD_FAILURE at :12. Chose content digests over a line-exists check, which would have passed every drifted citation, and over diffing against a pinned git commit, which CI's shallow checkout cannot read. The pin fires on harmless edits too; that is the point, because a shifted line is exactly the failure. It cannot tell a re-pin made after re-reading from a blind one, the same limit a golden file has.
 
 ## Foreclosures — ghost edges
 
